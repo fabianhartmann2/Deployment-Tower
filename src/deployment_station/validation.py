@@ -49,6 +49,7 @@ from .rear_panel import (
     mac_extension_mount_positions,
     rear_io_label_engravings,
     rear_io_labels,
+    rf_bulkhead_d_cutout,
     router_bulkhead_label_engravings,
     router_bulkhead_labels,
     router_bulkhead_positions,
@@ -827,7 +828,7 @@ def router_bulkhead_geometry_check(
     p: StationParameters,
     rear_panel: cq.Workplane,
 ) -> CheckResult:
-    """Verify six direct, thinned-wall RF bulkhead holes and clamping lands."""
+    """Verify the six D-shaped passages, positive stops, and clamping lands."""
 
     e = p.enclosure
     i = p.interfaces
@@ -835,17 +836,26 @@ def router_bulkhead_geometry_check(
     panel_y0 = e.depth / 2.0 - e.rear_panel_thickness
     y_outer_land = e.depth / 2.0 - v.rf_bulkhead_wall_selected
     hole_obstructions: list[float] = []
+    flat_witnesses: list[float] = []
     land_witnesses: list[float] = []
     land_outer = 5.8
-    land_inner = v.rf_bulkhead_hole_selected / 2.0 + 0.1
+    radius = v.rf_bulkhead_hole_selected / 2.0
+    land_inner = radius + 0.1
     land_length = v.rf_bulkhead_wall_selected - 0.2
     expected_land = pi * (land_outer**2 - land_inner**2) * land_length
+    flat_depth = radius - v.rf_bulkhead_flat_offset
+    flat_witness_width = sqrt(radius**2 - v.rf_bulkhead_flat_offset**2)
+    expected_flat = flat_witness_width * flat_depth / 4.0 * land_length
     for x, z in router_bulkhead_positions(p):
-        hole = cylinder_axis(
-            v.rf_bulkhead_hole_selected / 2.0 - 0.05,
-            e.rear_panel_thickness + 0.2,
-            (x, panel_y0 - 0.1, z),
-            (0, 1, 0),
+        hole = rf_bulkhead_d_cutout(
+            v.rf_bulkhead_hole_selected - 0.1, v.rf_bulkhead_flat_offset - 0.05,
+            x, z, panel_y0 - 0.1, e.rear_panel_thickness + 0.2,
+        )
+        # Sample inside the removed circle segment, so a round hole cannot pass.
+        flat = box_at(
+            flat_witness_width, land_length, flat_depth / 4.0,
+            (x, y_outer_land + v.rf_bulkhead_wall_selected / 2.0,
+             z - v.rf_bulkhead_flat_offset - flat_depth / 3.0),
         )
         land = _annular_axis_witness(
             land_outer,
@@ -855,6 +865,7 @@ def router_bulkhead_geometry_check(
             (0, 1, 0),
         )
         hole_obstructions.append(_intersection_volume(hole, rear_panel))
+        flat_witnesses.append(_intersection_volume(flat, rear_panel))
         land_witnesses.append(_intersection_volume(land, rear_panel))
 
     positions = router_bulkhead_positions(p)
@@ -863,6 +874,7 @@ def router_bulkhead_geometry_check(
     passed = (
         len(positions) == 6
         and max(hole_obstructions) <= INTERSECTION_VOLUME_TOLERANCE_MM3
+        and min(flat_witnesses) >= 0.95 * expected_flat
         and min(land_witnesses) >= 0.90 * expected_land
         and abs(v.rf_bulkhead_hole_selected - 6.6) <= 1e-6
         and abs(v.rf_bulkhead_wall_selected - 2.0) <= 1e-6
@@ -880,9 +892,11 @@ def router_bulkhead_geometry_check(
     return _check(
         "four 5G plus two upper Wi-Fi RF bulkhead interfaces",
         passed,
-        "four numbered 5G holes form a 20 mm-pitch lower row at Z=178; Wi-Fi holes sit at Z=198 above positions 1 and 4; all retain 2.0 mm clamping lands",
-        f"positions={positions}, hole obstructions={hole_obstructions}, land witnesses={land_witnesses}, "
-        f"expected land={expected_land:.2f}",
+        f"all six Ø{v.rf_bulkhead_hole_selected:g} mm cutouts retain a lower D-flat "
+        f"{v.rf_bulkhead_flat_offset:.2f} mm below centre in the 2.0 mm clamping land",
+        f"positions={positions}, hole obstructions={hole_obstructions}, "
+        f"flat witnesses={flat_witnesses}/{expected_flat:.3f} mm³, "
+        f"land witnesses={land_witnesses}/{expected_land:.2f} mm³",
     )
 
 

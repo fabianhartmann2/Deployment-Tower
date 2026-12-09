@@ -22,7 +22,13 @@ from deployment_station.power_compartment import (
     power_compartment_cover,
     power_mount_fastener_positions,
 )
-from deployment_station.rear_panel import ethernet_mount_positions, mac_extension_mount_positions
+from deployment_station.rear_panel import (
+    ethernet_mount_positions,
+    mac_extension_mount_positions,
+    rear_panel,
+    rf_bulkhead_d_cutout,
+    router_bulkhead_positions,
+)
 from deployment_station.router_tray import (
     router_rear_retainer_screw_positions,
     router_support_pad_positions,
@@ -126,12 +132,30 @@ def test_all_required_coupons_exist_and_are_valid():
         "coupon_rear_io_mount_v6",
         "coupon_rear_io_mount_v7",
         "coupon_rf_bulkhead_v1",
+        "coupon_rf_bulkhead_d_flat",
         "coupon_logo_magnet_v1",
         "coupon_logo_magnet_v2",
         "coupon_cap_dovetail_v1",
         "coupon_cap_dovetail_v2",
     }
     assert all(obj.val().isValid() for obj in coupons.values())
+
+
+def test_rf_bulkhead_geometry_rejects_a_single_rounded_out_flat():
+    p = DEFAULT
+    panel = rear_panel(p)
+    wall = p.enclosure.rear_panel_thickness
+    inner_y = p.enclosure.depth / 2.0 - wall
+    for x, z in router_bulkhead_positions(p):
+        # A representative Ø6.35 threaded shank with a 2.675 mm flat offset.
+        shank = rf_bulkhead_d_cutout(6.35, 2.675, x, z, inner_y - 1.0, wall + 2.0)
+        assert _intersection_volume(shank, panel) == pytest.approx(0.0, abs=1e-5)
+        turned = shank.rotate((x, 0, z), (x, 1, z), 90)
+        assert _intersection_volume(turned, panel) > 0.4
+
+    x, z = router_bulkhead_positions(p)[-1]
+    round_bore = cylinder_axis(3.3, wall + 2.0, (x, inner_y - 1.0, z), (0, 1, 0))
+    assert router_bulkhead_geometry_check(p, panel.cut(round_bore)).status == "FAIL"
 
 
 def test_v4_fit_coupons_match_the_release_trial_layout():

@@ -55,8 +55,8 @@ The Mac, APV, antennas, C8, extensions, plugs, and cable ranges are controlled p
 | Cap | `Z=268..280`, 12 high; two transverse dovetail grooves and two blind M4 lock inserts |
 | Rear shell opening | 120 wide, `Z=18..268` |
 | Rear service panel | 132 x 250 x 3.2; radius 8; eight M3 positions |
-| Lower 5G SMA row | four direct Ø6.6 holes at X `30,10,-10,-30`, Z `178` when listed left-to-right in the outside rear view; 5.5 mm-high, 0.8 mm-deep engravings `5G 1` through `5G 4`; inner Ø12 rebates leave 2.0 mm exterior lands |
-| Upper Wi-Fi RP-SMA row | two direct Ø6.6 holes at X `30,-30`, Z `198`, directly above 5G 1 and 4; each has the enlarged `Wi-Fi` engraving; same 2.0 mm clamping lands |
+| Lower 5G SMA row | Four D-holes at X `30,10,-10,-30`, Z `178`, left-to-right from the outside rear. Engravings `5G 1` through `5G 4` are 5.5 mm high and 0.8 mm deep. Inner Ø12 rebates leave 2.0 mm exterior lands. |
+| Upper Wi-Fi RP-SMA row | Two matching D-holes at X `30,-30`, Z `198`, directly above 5G 1 and 4. Each has the enlarged `Wi-Fi` engraving and a 2.0 mm clamping land. |
 | External Ethernet opening | 17 x 14; centre `(X,Z)=(-42,108)`, or 24 mm from the visible right edge and 90 mm from the bottom when viewed from behind; 27.6 mm horizontal M3 pitch with accepted 1 mm vertical correction |
 | External Ethernet inner service envelope | 22 x 23 x 42 adapter body; 18 mm angled plug; 6 mm cable with a reserved 20 mm bend toward the -X low-voltage lane |
 | C8 fixed island | 42 x 28 nominal island; inlet centre `(X,Z)=(38,116)` on relocated +X power compartment |
@@ -115,6 +115,7 @@ These are assembly-coordinate STEP bounding boxes. Hooks, bosses, clips, and ret
 | `coupon_rear_io_mount_v6` | 180 x 16.2 x 50; accepted HDMI position with 13 mm shelf depth, USB boss bridge with PCB-facing 13 x 6 x 2.2 stepped pocket |
 | `coupon_rear_io_mount_v7` | 180 x 16.2 x 50; v6 HDMI geometry with a sharp-cornered PCB-facing 14 x 6.5 x 2.5 USB pocket |
 | `coupon_rf_bulkhead_v1` | 78 x 3.2 x 50; six RF trials at two local wall thicknesses |
+| `coupon_rf_bulkhead_d_flat` | 60 x 3.2 x 20; one, two, and three notches identify Ø6.60 D-holes with heights 6.00, 6.10, and 6.20 respectively |
 | `coupon_logo_magnet_v1` | 16.4 x 110 x 35 design compound; separate blind-pocket receiver and steel-recess panel |
 | `coupon_logo_magnet_v2` | 16.4 x 110 x 35 design compound; 3 mm shell magnets opposed by 1.5 mm panel magnets |
 | `coupon_cap_dovetail_v1` | 56 x 18 x 11 design compound; six separately packed rail/slider bodies |
@@ -210,7 +211,7 @@ These are assembly-coordinate STEP bounding boxes. Hooks, bosses, clips, and ret
 | Cap dovetails | two rounded-full-edge rails at Y `±68`; 0.10 mm clearance per side | Physical v2 coupon selection; rails now continue into the shell corner profile without four end gaps |
 | Leather strap mounts | Y `0`, Z `232`; strap 40 x 2; ISO Tr18x4 trapezoidal thread, 2.0 mm basic height and 18 mm engaged; Ø34 x 10 head | Two pre-threaded Ø32 x 24 bosses and 64 mm-high side load plates; print two identical screws; coupon and proof-load tests required |
 | Cap locks | two M4x10 axes at X `±55`, Y `0` | Blind cap inserts and internal shell clearances; prevents sideways escape |
-| Rear antenna bulkheads | lower 5G row: four Ø6.6 holes at 20 pitch and Z=178; upper Wi-Fi pair: X ±30 at Z=198; 2.0 clamping lands and 0.8-deep, 5.5-high engraved labels | Four SMA mobile plus two RP-SMA Wi-Fi positions |
+| Rear antenna bulkheads | lower 5G row: four D-holes at 20 pitch and Z=178; upper Wi-Fi pair: X ±30 at Z=198; 0.8-deep, 5.5-high engraved labels | All six use a Ø6.60 arc and a lower flat 2.80 below centre (6.10 opening height) through the 2.0 clamping land |
 | Wi-Fi antenna length | 170 | Type-15 screw-on antenna reference; hinge sweep and RF validation pending |
 | Logo size/thickness/radius | 70/2.4/6 | Face geometry |
 | Logo pocket depth/reveal/emboss | 1.6/0.8/0.8 | Appearance parameters |

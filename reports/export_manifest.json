@@ -174,8 +174,8 @@
     "name": "rear_panel",
     "kind": "printable STEP",
     "path": "exports/step/rear_panel.step",
-    "bytes": 4452856,
-    "sha256": "91e6a88b8e38a7a336616ffd3df6db0ae233d323605bebd230dce59b0366d95d",
+    "bytes": 4480853,
+    "sha256": "ae07c6b9ea95926baa9b18a52fd775201dcda480e0f7b710622fa959060ec6a7",
     "design_bbox_mm": [
       132.0,
       16.2,
@@ -186,8 +186,8 @@
     "name": "rear_panel",
     "kind": "print-oriented STL",
     "path": "exports/stl/rear_panel.stl",
-    "bytes": 2197084,
-    "sha256": "62d5ecb737a318b1cf4fec34596bf5d3935ebc2b1065d0ccd686de2aaef5ee3b"
+    "bytes": 2176684,
+    "sha256": "28574727a843cce9409879752dc06e68b535610c57bf804a969d43f9d822bac2"
   },
   {
     "name": "upper_cap",
@@ -613,6 +613,20 @@
     "sha256": "20d604d0e89d6af277ace9a8757432fbf4083e8e8d487929088dc7d716fa358b"
   },
   {
+    "name": "coupon_rf_bulkhead_d_flat",
+    "kind": "coupon STEP",
+    "path": "exports/step/coupon_rf_bulkhead_d_flat.step",
+    "bytes": 157254,
+    "sha256": "8f2a1b0ca03d4fd22a92760568b2077d7684ee46be7f8cff1cb2d7d6938a4896"
+  },
+  {
+    "name": "coupon_rf_bulkhead_d_flat",
+    "kind": "coupon STL",
+    "path": "exports/stl/coupon_rf_bulkhead_d_flat.stl",
+    "bytes": 143484,
+    "sha256": "8481cd716a1114cf8c4f09054f2c3e6e742951abb0d086f6a05b148ab0767764"
+  },
+  {
     "name": "coupon_logo_magnet_v1",
     "kind": "coupon STEP",
     "path": "exports/step/coupon_logo_magnet_v1.step",
@@ -672,15 +686,15 @@
     "name": "complete_assembly",
     "kind": "assembly STEP",
     "path": "exports/step/complete_assembly.step",
-    "bytes": 39455780,
-    "sha256": "560852033e4cf6ceb0aae7d11c90e6621e6f4d0c89448df5f66937814f340049"
+    "bytes": 39484695,
+    "sha256": "54a924269bee33f31a7e85b5976b6611a057e56c701a6ed94c4c33c5ac537c8c"
   },
   {
     "name": "exploded_assembly",
     "kind": "assembly STEP",
     "path": "exports/step/exploded_assembly.step",
-    "bytes": 9578128,
-    "sha256": "836dceb7f4261bf09c5513fe7a8292cc7691cd9133e5101d5cf8bec61907fd0e"
+    "bytes": 9602071,
+    "sha256": "d347851c45675534a3ca9d57725eed86a165182838650ba18bbe81865d6d507d"
   },
   {
     "name": "packaging_study",
@@ -714,8 +728,8 @@
     "name": "exploded_view",
     "kind": "render PNG",
     "path": "renders/exploded_view.png",
-    "bytes": 65239,
-    "sha256": "323d14198d527cb329c97f81a6982455c2af62f4b3b43c8cbf9df0dc2392376f"
+    "bytes": 65175,
+    "sha256": "63599a7e5b2e3adea8120998022497e013508192d5d3fcc40fd71ceac9945647"
   },
   {
     "name": "packaging_study",

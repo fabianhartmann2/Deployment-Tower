@@ -25,7 +25,7 @@ from .prototype_v4 import (
     rear_io_mount_coupon_v7,
     rf_bulkhead_fit_coupon_v1,
 )
-from .rear_panel import c8_cutout_coupon, rear_panel_fit_coupon, router_rf_access_coupon
+from .rear_panel import c8_cutout_coupon, rear_panel_fit_coupon, rf_bulkhead_d_flat_coupon, router_rf_access_coupon
 from .shell import m4_seam_insert_coupon
 from .wifi_dock import wifi_dock_coupon
 
@@ -51,6 +51,7 @@ def fit_coupons(p: StationParameters = DEFAULT) -> OrderedDict[str, cq.Workplane
             ("coupon_rear_io_mount_v6", rear_io_mount_coupon_v6(p)),
             ("coupon_rear_io_mount_v7", rear_io_mount_coupon_v7(p)),
             ("coupon_rf_bulkhead_v1", rf_bulkhead_fit_coupon_v1(p)),
+            ("coupon_rf_bulkhead_d_flat", rf_bulkhead_d_flat_coupon(p)),
             ("coupon_logo_magnet_v1", logo_magnet_fit_coupon_v1(p)),
             ("coupon_logo_magnet_v2", logo_magnet_fit_coupon_v2(p)),
             ("coupon_cap_dovetail_v1", cap_dovetail_fit_coupon_v1(p)),

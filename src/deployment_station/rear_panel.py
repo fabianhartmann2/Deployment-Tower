@@ -129,6 +129,50 @@ def router_bulkhead_label_engravings(
     )
 
 
+def rf_bulkhead_d_cutout(
+    diameter: float,
+    flat_offset: float,
+    x: float,
+    z: float,
+    start_y: float,
+    depth: float,
+) -> cq.Workplane:
+    """SMA D-hole cutter with a single flat below the connector centreline."""
+
+    radius = diameter / 2.0
+    if not 0.0 < flat_offset < radius:
+        raise ValueError("SMA flat must be below the axis and inside the circular profile")
+    bore = cylinder_axis(radius, depth, (x, start_y, z), (0, 1, 0))
+    clip_height = radius + flat_offset + 1.0
+    clip = box_at(
+        diameter + 2.0, depth + 2.0, clip_height,
+        (x, start_y + depth / 2.0, z - flat_offset + clip_height / 2.0),
+    )
+    return bore.intersect(clip)
+
+
+def _cut_rf_bulkhead(
+    panel: cq.Workplane,
+    x: float,
+    z: float,
+    inner_y: float,
+    flat_offset: float,
+    p: StationParameters,
+) -> cq.Workplane:
+    """Keep the D-flat through the clamping land and recess the inner face."""
+
+    thickness = p.enclosure.rear_panel_thickness
+    v = p.prototype_v4
+    rebate = cylinder_axis(
+        6.0, thickness - v.rf_bulkhead_wall_selected + 0.1,
+        (x, inner_y - 0.1, z), (0, 1, 0),
+    )
+    hole = rf_bulkhead_d_cutout(
+        v.rf_bulkhead_hole_selected, flat_offset, x, z, inner_y - 1.0, thickness + 2.0,
+    )
+    return panel.cut(rebate).cut(hole)
+
+
 def rear_io_labels(p: StationParameters = DEFAULT) -> tuple[tuple[str, float, float], ...]:
     """Rear-view-readable labels for the user-accessible data connectors."""
 
@@ -277,16 +321,8 @@ def rear_panel(p: StationParameters = DEFAULT) -> cq.Workplane:
     # Four cellular SMA bulkheads form the lower row; two Wi-Fi RP-SMA
     # bulkheads sit directly above positions 1 and 4.  An inside Ø12 rebate
     # leaves the physically selected 2.0 mm exterior clamping land.
-    rebate_depth = e.rear_panel_thickness - v.rf_bulkhead_wall_selected + 0.1
     for x, z in router_bulkhead_positions(p):
-        rebate = cylinder_axis(6.0, rebate_depth, (x, y0 - 0.1, z), (0, 1, 0))
-        hole = cylinder_axis(
-            v.rf_bulkhead_hole_selected / 2.0,
-            cut_d,
-            (x, cut_y, z),
-            (0, 1, 0),
-        )
-        part = part.cut(rebate).cut(hole)
+        part = _cut_rf_bulkhead(part, x, z, y0, v.rf_bulkhead_flat_offset, p)
     for engraving in router_bulkhead_label_engravings(p):
         part = part.cut(engraving)
 
@@ -315,6 +351,23 @@ def rear_panel(p: StationParameters = DEFAULT) -> cq.Workplane:
             counterbore = cylinder_axis(6.2 / 2.0, 1.6, (x, y0 + e.rear_panel_thickness - 1.1, z), (0, 1, 0))
             part = part.cut(hole).cut(counterbore)
     return part
+
+
+def rf_bulkhead_d_flat_coupon(p: StationParameters = DEFAULT) -> cq.Workplane:
+    """Three D-flat heights with the rear panel's diameter and clamping land."""
+
+    thickness = p.enclosure.rear_panel_thickness
+    offset = p.prototype_v4.rf_bulkhead_flat_offset
+    coupon = rounded_panel_xz(60.0, 20.0, thickness, 2.0, 0.0)
+    for count, (x, flat_offset) in enumerate(
+        zip((20.0, 0.0, -20.0), (offset - 0.1, offset, offset + 0.1)), start=1,
+    ):
+        coupon = _cut_rf_bulkhead(coupon, x, 0.0, 0.0, flat_offset, p)
+        for index in range(count):
+            notch_x = x + (index - (count - 1) / 2.0) * 2.5
+            notch = box_at(1.5, thickness + 2.0, 2.4, (notch_x, thickness / 2.0, 10.0))
+            coupon = coupon.cut(notch)
+    return coupon
 
 
 def rear_panel_fit_coupon(p: StationParameters = DEFAULT) -> cq.Workplane:

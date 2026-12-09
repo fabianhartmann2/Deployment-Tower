@@ -28,7 +28,7 @@ Upper: `Wi-Fi` above 5G 1, and `Wi-Fi` above 5G 4.
 
 Lower, viewed from outside the rear: `5G 1 — 5G 2 — 5G 3 — 5G 4`.
 
-The native router centres remain at 14.8 mm pitch, but the four 5G rear bulkheads are redistributed to 20 mm pitch at `Z=178`. The Wi-Fi pair is at `Z=198`, aligned over the outer 5G positions. Every rear hole is Ø6.6, the inner rebate leaves a 2.0 mm exterior clamping land, and 0.8 mm-deep, 5.5 mm-high engravings identify the connections.
+The native router centres remain at 14.8 mm pitch. The four 5G rear bulkheads use 20 mm pitch at `Z=178`. The Wi-Fi pair is at `Z=198`, aligned over the outer 5G positions. Each D-hole has a Ø6.60 mm arc and a flat 2.80 mm below the axis. The flat acts as a rotation stop through the 2.0 mm exterior clamping land. The 0.8 mm-deep, 5.5 mm-high engravings identify the connections.
 
 The generated check proves six open axes, 20 mm pitch, and surrounding clamping material. It does not prove connector gender, nut torque, anti-rotation, coax routing, strain relief, antenna loads, spacing, detuning, or RF performance. The selected Ø6.6/2.0 coupon geometry must be repeated if hardware or print process changes.
 

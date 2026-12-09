@@ -457,6 +457,9 @@ class PrototypeV4Parameters:
     # The owner subsequently selected the locally thinned 2.0 mm wall row.
     rf_bulkhead_hole_selected: float = 6.6
     rf_bulkhead_wall_selected: float = 2.0
+    # Samtec BH4/BR4 panel cutouts put the single flat 2.80 mm below the axis.
+    # With the Ø6.6 arc this gives a 6.10 mm opening height.
+    rf_bulkhead_flat_offset: float = 2.8
     # The HDMI/USB-C cable paths are fixed by the Mac mini.  Their physical
     # leads collide with the current -X power compartment, so the complete
     # compartment, C8 island/tunnel, and mains hardware must move to +X during

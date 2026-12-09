@@ -68,11 +68,9 @@ def _print_oriented(name: str, obj: cq.Workplane) -> cq.Workplane:
         # Put the broad upper skin on the plate; assembly orientation would
         # suspend it 5 mm above the bed on four small feet.
         obj = obj.rotate((0, 0, 0), (1, 0, 0), 180.0)
-    elif name == "rear_panel":
-        # Put the flat cosmetic face on the plate.  The opposite orientation
-        # rested on the HDMI shelf and USB bosses, suspending almost the entire
-        # 132 x 250 mm panel and forcing a large support raft.  STEP/assembly
-        # geometry is unchanged; only the print-oriented STL is flipped.
+    elif name in {"rear_panel", "coupon_rf_bulkhead_d_flat"}:
+        # Print the cosmetic face flat, with inner connector rebates up.
+        # The D-flat coupon uses the same orientation as its production land.
         obj = obj.rotate((0, 0, 0), (1, 0, 0), -90.0)
     elif name in {
         "router_rear_retainer_left",

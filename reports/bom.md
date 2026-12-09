@@ -14,7 +14,7 @@ This is a prototype-planning BOM, not a purchasing or production release. Quanti
 | `router_rear_retainer_left`, `router_rear_retainer_right` | 1 each | ASA | Rigid slotted rear-corner stops, installed after the router with one M3x8 screw each; remain outside the SMA envelopes |
 | `power_compartment` | 1 | Reviewed flame-/temperature-suitable engineering material | Mechanical APV/mains box, fixed C8 island/tunnel, raised sealed-floor tie bridges, two top-service blind APV pilots, four open lower-shell mounting corridors, four upper wall-tied cover bosses, and exits; not an approved electrical enclosure |
 | `power_compartment_cover` | 1 | Same reviewed material | Separate deliberate-access cover with four column-aligned M3 clearance axes |
-| `rear_panel` | 1 | Dark ASA | Full-height one-piece service face with stacked HDMI/LAN-WAN, separated dual USB-C, enlarged RF engravings, `HDMI`/`LAN / WAN`/`USB 1`/`USB 2` labels, six Ø6.6 bulkheads, and fixed C8-island clearance |
+| `rear_panel` | 1 | Dark ASA | Full-height one-piece service face with stacked HDMI/LAN-WAN, separated dual USB-C, enlarged RF engravings, `HDMI`/`LAN / WAN`/`USB 1`/`USB 2` labels, six anti-rotation D-cutouts, and fixed C8-island clearance |
 | `upper_cap` | 1 | Matte white ASA | Selected 0.10 mm/side dovetail grooves, crossmember, bearing pads, underside handle clearances, and two blind M4 lock inserts |
 | `removable_handle` | 1 | Candidate ASA/PA-CF after tests | Continuous cylindrical grip, spherical shoulders, round legs, flared roots, two rounded 42 x 32 x 8 mm feet, and four underside M3 insert pockets; no load rating |
 | `leather_strap_screw` | 2 | Candidate PA-CF or similarly tough filament after tests | Optional ISO Tr18x4 printed screw with 30 degree flanks, 2.0 mm basic-profile height, one-pitch lead chamfer, Ø34 x 10 knurled head and 18 mm threaded shaft; use only after the dedicated coupon and complete carry proof test |
@@ -57,7 +57,7 @@ The registry contains **19 printable definitions**: the 14 installed rigid-handl
 | Mac-to-router Ethernet patch lead | 1 | Required rate, compact plugs, low-voltage-lane fit; topology warning resolved |
 | Panel-supported HDMI extension | 1 | Required HDMI mode end to end, positive mounting, serviceable internal lead; vendor pattern checked against provisional vertical two-hole M3 flange datums |
 | Panel-supported USB-C extension | 2 | Explicit data/video/power capability, orientation, positive inside mounting, full-feature test; accepted 19 mm mounting pitch and reinforcement relief |
-| SMA/RP-SMA panel bulkheads and short coax pigtails | 6 total | Four cellular plus two Wi-Fi positions; correct gender, Ø6.6 fit, nut torque, bend radius, strain relief, and router-port compatibility |
+| SMA/RP-SMA panel bulkheads and short coax pigtails | 6 total | Four cellular plus two Wi-Fi positions. Single-flat shanks to fit the Ø6.60 × 6.10 mm D-cutouts. Check connector gender, nut torque, bend radius, strain relief and router-port compatibility. |
 | Type-15 Wi-Fi antennas | 2 | Screw securely to the two Wi-Fi bulkheads; spacing, hinge clearance, RF performance, handling load, and loosening resistance verified |
 | PR1KC540 cellular leads | 4 attached | Connector identity, manufacturer bend limit, and support verified |
 | RF bulkhead washers/nuts | 6 sets | Compatible with 2.0 mm printed clamping lands; controlled torque without crushing or rotation |
