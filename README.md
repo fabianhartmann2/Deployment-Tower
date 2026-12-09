@@ -90,7 +90,7 @@ This convenience visualization is generated separately from the fail-gated STEP/
 
 | Interface | Decision | CAD implementation | Verification boundary |
 | --- | --- | --- | --- |
-| Four cellular SMA connections | Rear bulkhead extensions | Four Ø6.60 × 6.10 mm D-holes at `X=30,10,-10,-30`, `Z=178`, numbered `5G 1` through `5G 4` from left to right in the outside rear view. Clamping lands are 2.0 mm thick. | Confirm connector fit and anti-rotation on `coupon_rf_bulkhead_d_flat`, then check torque, strain relief and first bends |
+| Four cellular SMA connections | Rear bulkhead extensions | Four D-holes with a Ø6.60 mm arc and 5.95 mm opening height at `X=30,10,-10,-30`, `Z=178`, numbered `5G 1` through `5G 4` from left to right in the outside rear view. Clamping lands are 2.0 mm thick. | Confirm fit and anti-rotation on the two-notch opening of `coupon_rf_bulkhead_d_flat_v2` |
 | Two Wi-Fi RP-SMA connections | Rear bulkhead extensions | Two matching D-holes at `X=30,-30`, `Z=198`, directly above 5G 1 and 4 and engraved `Wi-Fi` | Confirm connector fit, coax routing and antenna spacing |
 | External Ethernet | One replaceable extension | One accepted 17 x 14 opening with 27.6 mm mounting pitch directly in the rear panel | Exact screws/locking, latch access, bend space, strain support, and link performance pending |
 | Internal Mac Ethernet | Internal patch lead | Placeholder plug volume in low-voltage lane | Consumes one native router port; actual lead fit pending |

@@ -116,6 +116,7 @@ These are assembly-coordinate STEP bounding boxes. Hooks, bosses, clips, and ret
 | `coupon_rear_io_mount_v7` | 180 x 16.2 x 50; v6 HDMI geometry with a sharp-cornered PCB-facing 14 x 6.5 x 2.5 USB pocket |
 | `coupon_rf_bulkhead_v1` | 78 x 3.2 x 50; six RF trials at two local wall thicknesses |
 | `coupon_rf_bulkhead_d_flat` | 60 x 3.2 x 20; one, two, and three notches identify Ø6.60 D-holes with heights 6.00, 6.10, and 6.20 respectively |
+| `coupon_rf_bulkhead_d_flat_v2` | 60 x 3.2 x 20. One, two, and three notches mark Ø6.60 D-holes with heights 5.90, 5.95 (panel), and 6.00 (previous trial). |
 | `coupon_logo_magnet_v1` | 16.4 x 110 x 35 design compound; separate blind-pocket receiver and steel-recess panel |
 | `coupon_logo_magnet_v2` | 16.4 x 110 x 35 design compound; 3 mm shell magnets opposed by 1.5 mm panel magnets |
 | `coupon_cap_dovetail_v1` | 56 x 18 x 11 design compound; six separately packed rail/slider bodies |
@@ -211,7 +212,7 @@ These are assembly-coordinate STEP bounding boxes. Hooks, bosses, clips, and ret
 | Cap dovetails | two rounded-full-edge rails at Y `±68`; 0.10 mm clearance per side | Physical v2 coupon selection; rails now continue into the shell corner profile without four end gaps |
 | Leather strap mounts | Y `0`, Z `232`; strap 40 x 2; ISO Tr18x4 trapezoidal thread, 2.0 mm basic height and 18 mm engaged; Ø34 x 10 head | Two pre-threaded Ø32 x 24 bosses and 64 mm-high side load plates; print two identical screws; coupon and proof-load tests required |
 | Cap locks | two M4x10 axes at X `±55`, Y `0` | Blind cap inserts and internal shell clearances; prevents sideways escape |
-| Rear antenna bulkheads | lower 5G row: four D-holes at 20 pitch and Z=178; upper Wi-Fi pair: X ±30 at Z=198; 0.8-deep, 5.5-high engraved labels | All six use a Ø6.60 arc and a lower flat 2.80 below centre (6.10 opening height) through the 2.0 clamping land |
+| Rear antenna bulkheads | lower 5G row: four D-holes at 20 pitch and Z=178; upper Wi-Fi pair: X ±30 at Z=198; 0.8-deep, 5.5-high engraved labels | All six use a Ø6.60 arc and a lower flat 2.65 below centre (5.95 opening height) through the 2.0 clamping land |
 | Wi-Fi antenna length | 170 | Type-15 screw-on antenna reference; hinge sweep and RF validation pending |
 | Logo size/thickness/radius | 70/2.4/6 | Face geometry |
 | Logo pocket depth/reveal/emboss | 1.6/0.8/0.8 | Appearance parameters |

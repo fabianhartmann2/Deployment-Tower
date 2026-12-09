@@ -57,7 +57,7 @@ The registry contains **19 printable definitions**: the 14 installed rigid-handl
 | Mac-to-router Ethernet patch lead | 1 | Required rate, compact plugs, low-voltage-lane fit; topology warning resolved |
 | Panel-supported HDMI extension | 1 | Required HDMI mode end to end, positive mounting, serviceable internal lead; vendor pattern checked against provisional vertical two-hole M3 flange datums |
 | Panel-supported USB-C extension | 2 | Explicit data/video/power capability, orientation, positive inside mounting, full-feature test; accepted 19 mm mounting pitch and reinforcement relief |
-| SMA/RP-SMA panel bulkheads and short coax pigtails | 6 total | Four cellular plus two Wi-Fi positions. Single-flat shanks to fit the Ø6.60 × 6.10 mm D-cutouts. Check connector gender, nut torque, bend radius, strain relief and router-port compatibility. |
+| SMA/RP-SMA panel bulkheads and short coax pigtails | 6 total | Four cellular plus two Wi-Fi positions. Single-flat shanks to fit the D-cutouts with a Ø6.60 mm arc and 5.95 mm opening height. Check connector gender, nut torque, bend radius, strain relief and router-port compatibility. |
 | Type-15 Wi-Fi antennas | 2 | Screw securely to the two Wi-Fi bulkheads; spacing, hinge clearance, RF performance, handling load, and loosening resistance verified |
 | PR1KC540 cellular leads | 4 attached | Connector identity, manufacturer bend limit, and support verified |
 | RF bulkhead washers/nuts | 6 sets | Compatible with 2.0 mm printed clamping lands; controlled torque without crushing or rotation |

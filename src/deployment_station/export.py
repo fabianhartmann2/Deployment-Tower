@@ -68,7 +68,7 @@ def _print_oriented(name: str, obj: cq.Workplane) -> cq.Workplane:
         # Put the broad upper skin on the plate; assembly orientation would
         # suspend it 5 mm above the bed on four small feet.
         obj = obj.rotate((0, 0, 0), (1, 0, 0), 180.0)
-    elif name in {"rear_panel", "coupon_rf_bulkhead_d_flat"}:
+    elif name in {"rear_panel", "coupon_rf_bulkhead_d_flat", "coupon_rf_bulkhead_d_flat_v2"}:
         # Print the cosmetic face flat, with inner connector rebates up.
         # The D-flat coupon uses the same orientation as its production land.
         obj = obj.rotate((0, 0, 0), (1, 0, 0), -90.0)

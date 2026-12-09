@@ -133,6 +133,7 @@ def test_all_required_coupons_exist_and_are_valid():
         "coupon_rear_io_mount_v7",
         "coupon_rf_bulkhead_v1",
         "coupon_rf_bulkhead_d_flat",
+        "coupon_rf_bulkhead_d_flat_v2",
         "coupon_logo_magnet_v1",
         "coupon_logo_magnet_v2",
         "coupon_cap_dovetail_v1",
@@ -141,21 +142,23 @@ def test_all_required_coupons_exist_and_are_valid():
     assert all(obj.val().isValid() for obj in coupons.values())
 
 
-def test_rf_bulkhead_geometry_rejects_a_single_rounded_out_flat():
+def test_rf_bulkhead_geometry_rejects_the_previous_looser_flat():
     p = DEFAULT
     panel = rear_panel(p)
     wall = p.enclosure.rear_panel_thickness
     inner_y = p.enclosure.depth / 2.0 - wall
     for x, z in router_bulkhead_positions(p):
-        # A representative Ø6.35 threaded shank with a 2.675 mm flat offset.
-        shank = rf_bulkhead_d_cutout(6.35, 2.675, x, z, inner_y - 1.0, wall + 2.0)
+        # The reference Ø6.35 shank can shift slightly towards the arc while
+        # its 2.675 mm flat offset clears the tighter panel stop.
+        shank_z = z + 0.05
+        shank = rf_bulkhead_d_cutout(6.35, 2.675, x, shank_z, inner_y - 1.0, wall + 2.0)
         assert _intersection_volume(shank, panel) == pytest.approx(0.0, abs=1e-5)
-        turned = shank.rotate((x, 0, z), (x, 1, z), 90)
+        turned = shank.rotate((x, 0, shank_z), (x, 1, shank_z), 90)
         assert _intersection_volume(turned, panel) > 0.4
 
     x, z = router_bulkhead_positions(p)[-1]
-    round_bore = cylinder_axis(3.3, wall + 2.0, (x, inner_y - 1.0, z), (0, 1, 0))
-    assert router_bulkhead_geometry_check(p, panel.cut(round_bore)).status == "FAIL"
+    looser_bore = rf_bulkhead_d_cutout(6.60, 2.70, x, z, inner_y - 1.0, wall + 2.0)
+    assert router_bulkhead_geometry_check(p, panel.cut(looser_bore)).status == "FAIL"
 
 
 def test_v4_fit_coupons_match_the_release_trial_layout():

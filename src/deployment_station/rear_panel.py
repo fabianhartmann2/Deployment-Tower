@@ -353,14 +353,20 @@ def rear_panel(p: StationParameters = DEFAULT) -> cq.Workplane:
     return part
 
 
-def rf_bulkhead_d_flat_coupon(p: StationParameters = DEFAULT) -> cq.Workplane:
-    """Three D-flat heights with the rear panel's diameter and clamping land."""
+def rf_bulkhead_d_flat_coupon(
+    p: StationParameters = DEFAULT,
+    *,
+    flat_offsets: tuple[float, float, float] = (2.70, 2.80, 2.90),
+) -> cq.Workplane:
+    """Three D-flat heights with the rear panel's diameter and clamping land.
+
+    Keep the original notch sizes reproducible for comparison with printed trials.
+    """
 
     thickness = p.enclosure.rear_panel_thickness
-    offset = p.prototype_v4.rf_bulkhead_flat_offset
     coupon = rounded_panel_xz(60.0, 20.0, thickness, 2.0, 0.0)
     for count, (x, flat_offset) in enumerate(
-        zip((20.0, 0.0, -20.0), (offset - 0.1, offset, offset + 0.1)), start=1,
+        zip((20.0, 0.0, -20.0), flat_offsets), start=1,
     ):
         coupon = _cut_rf_bulkhead(coupon, x, 0.0, 0.0, flat_offset, p)
         for index in range(count):

@@ -843,19 +843,19 @@ def router_bulkhead_geometry_check(
     land_inner = radius + 0.1
     land_length = v.rf_bulkhead_wall_selected - 0.2
     expected_land = pi * (land_outer**2 - land_inner**2) * land_length
-    flat_depth = radius - v.rf_bulkhead_flat_offset
     flat_witness_width = sqrt(radius**2 - v.rf_bulkhead_flat_offset**2)
-    expected_flat = flat_witness_width * flat_depth / 4.0 * land_length
+    flat_witness_height = 0.02
+    expected_flat = flat_witness_width * flat_witness_height * land_length
     for x, z in router_bulkhead_positions(p):
         hole = rf_bulkhead_d_cutout(
             v.rf_bulkhead_hole_selected - 0.1, v.rf_bulkhead_flat_offset - 0.05,
             x, z, panel_y0 - 0.1, e.rear_panel_thickness + 0.2,
         )
-        # Sample inside the removed circle segment, so a round hole cannot pass.
+        # Sample 0.01 to 0.03 mm into the flat so the previous looser cuts fail.
         flat = box_at(
-            flat_witness_width, land_length, flat_depth / 4.0,
+            flat_witness_width, land_length, flat_witness_height,
             (x, y_outer_land + v.rf_bulkhead_wall_selected / 2.0,
-             z - v.rf_bulkhead_flat_offset - flat_depth / 3.0),
+             z - v.rf_bulkhead_flat_offset - flat_witness_height),
         )
         land = _annular_axis_witness(
             land_outer,

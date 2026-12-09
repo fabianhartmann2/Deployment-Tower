@@ -31,6 +31,7 @@ from .wifi_dock import wifi_dock_coupon
 
 
 def fit_coupons(p: StationParameters = DEFAULT) -> OrderedDict[str, cq.Workplane]:
+    rf_flat = p.prototype_v4.rf_bulkhead_flat_offset
     return OrderedDict(
         (
             ("coupon_c8_cutout", c8_cutout_coupon(p)),
@@ -52,6 +53,9 @@ def fit_coupons(p: StationParameters = DEFAULT) -> OrderedDict[str, cq.Workplane
             ("coupon_rear_io_mount_v7", rear_io_mount_coupon_v7(p)),
             ("coupon_rf_bulkhead_v1", rf_bulkhead_fit_coupon_v1(p)),
             ("coupon_rf_bulkhead_d_flat", rf_bulkhead_d_flat_coupon(p)),
+            ("coupon_rf_bulkhead_d_flat_v2", rf_bulkhead_d_flat_coupon(
+                p, flat_offsets=(rf_flat - 0.05, rf_flat, rf_flat + 0.05)
+            )),
             ("coupon_logo_magnet_v1", logo_magnet_fit_coupon_v1(p)),
             ("coupon_logo_magnet_v2", logo_magnet_fit_coupon_v2(p)),
             ("coupon_cap_dovetail_v1", cap_dovetail_fit_coupon_v1(p)),
